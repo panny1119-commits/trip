@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>釜山花火節｜旅遊手冊</title>
+  <style>
+    :root {
+      --ink: #102b3a;
+      --forest: #164f66;
+      --sage: #dcecf0;
+      --cream: #f8fbf9;
+      --water: #72bfd1;
+      --coral: #ff8c7b;
+      --gold: #ffd166;
+      --line: #d6e4e7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(255, 209, 102, .24), transparent 18rem),
+        radial-gradient(circle at 12% 20%, rgba(114, 191, 209, .24), transparent 22rem),
+        linear-gradient(180deg, #edf7fa 0, var(--cream) 36rem);
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      padding: 32px 20px 42px;
+      color: white;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(255, 209, 102, .95) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 31%, transparent 0 28px, rgba(255, 209, 102, .78) 29px 30px, transparent 31px),
+        radial-gradient(circle at 82% 34%, transparent 0 48px, rgba(255, 140, 123, .48) 49px 50px, transparent 51px),
+        radial-gradient(circle at 18% 82%, rgba(114, 191, 209, .48), transparent 12rem),
+        linear-gradient(145deg, rgba(5, 24, 47, .88), rgba(21, 79, 102, .42)),
+        url("https://images.unsplash.com/photo-1538485399081-7c8977a0b0a5?auto=format&fit=crop&w=1200&q=85") center 58% / cover;
+      border-radius: 0 0 32px 32px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: -18px;
+      height: 54px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, rgba(114,191,209,.26), rgba(5,24,47,.7));
+      box-shadow: 0 -3px 18px rgba(255,209,102,.12);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 999px;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      margin: 0;
+      font-family: Georgia, "Noto Serif TC", serif;
+      font-size: clamp(38px, 11vw, 58px);
+      line-height: 1.08;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 18px rgba(0,0,0,.18);
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    main {
+      width: min(720px, calc(100% - 28px));
+      margin: -24px auto 0;
+      position: relative;
+      z-index: 2;
+      padding-bottom: calc(42px + env(safe-area-inset-bottom));
+    }
+
+    .day {
+      display: none;
+      margin: 18px 0 26px;
+      animation: dayIn .28s ease;
+    }
+
+    .day.active { display: block; }
+
+    @keyframes dayIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 0 0 14px;
+      padding: 7px;
+      border: 1px solid rgba(21,79,102,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 8px 24px rgba(21,79,102,.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .day-tab {
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      color: var(--forest);
+      background: transparent;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .day-tab.active {
+      color: white;
+      background: linear-gradient(135deg, var(--forest), #24849e);
+      box-shadow: 0 6px 14px rgba(21,79,102,.18);
+    }
+
+    .day-tab:focus-visible,
+    .reset:focus-visible {
+      outline: 3px solid rgba(255,209,102,.75);
+      outline-offset: 2px;
+    }
+
+    .day-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 4px 12px;
+    }
+
+    .day-badge {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      border-radius: 18px;
+      color: white;
+      background: var(--forest);
+      box-shadow: 0 8px 18px rgba(49,93,77,.18);
+    }
+
+    .day-badge strong {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .day-badge span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+    }
+
+    .day-title h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .day-title p {
+      margin: 4px 0 0;
+      color: #64766f;
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      position: relative;
+      padding: 19px 18px 18px;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid rgba(217,223,213,.9);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(38, 72, 61, .08);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 0 5px 5px 0;
+      background: var(--water);
+    }
+
+    .card:nth-child(even)::before { background: var(--coral); }
+
+    .time {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: var(--forest);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .time::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px #f6edc9;
+    }
+
+    .card h3 {
+      margin: 0 0 7px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      margin: 0 0 13px;
+      color: #5d6d67;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--forest);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .map-link:focus-visible,
+    .check-row:focus-within {
+      outline: 3px solid rgba(217,180,90,.55);
+      outline-offset: 3px;
+    }
+
+    .packing {
+      margin: 0 0 18px;
+      padding: 22px 16px 16px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(255,209,102,.28) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 18%, transparent 0 22px, rgba(255,209,102,.22) 23px 24px, transparent 25px),
+        linear-gradient(145deg, #102b3a, #164f66);
+      color: white;
+      border-radius: 26px;
+      box-shadow: 0 14px 32px rgba(24,50,44,.16);
+    }
+
+    .packing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 4px 14px;
+    }
+
+    .packing h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .progress {
+      color: #d9e6df;
+      font-size: 15px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 15px;
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .check-row input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .box {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      margin-right: 12px;
+      border: 2px solid #c9d8d1;
+      border-radius: 8px;
+      transition: .18s ease;
+    }
+
+    .check-row input:checked + .box {
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: inset 0 0 0 5px var(--ink);
+    }
+
+    .check-row:has(input:checked) .label {
+      color: #bdcbc5;
+      text-decoration: line-through;
+    }
+
+    .reset {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 13px;
+      color: white;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 28px 12px 0;
+      text-align: center;
+      color: #7a8983;
+      font-size: 14px;
+    }
+
+    .notices {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+
+    .notice {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 16px 15px;
+      border: 1px solid rgba(21,79,102,.11);
+      border-radius: 18px;
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 8px 22px rgba(21,79,102,.07);
+    }
+
+    .notice h2 {
+      margin: 0 0 9px;
+      font-size: 20px;
+    }
+
+    .notice ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #52666d;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    .notice strong { color: var(--forest); }
+
+    @media (min-width: 700px) {
+      .hero { border-radius: 0 0 44px 44px; }
+      main { margin-top: -34px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .day:last-of-type .cards .card:last-child { grid-column: 1 / -1; }
+      .notices { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">BUSAN TRIP</p>
+    <h1>釜山花火節</h1>
+    <p class="hero-sub">海風 × 美食 × 夜景</p>
+  </header>
+
+  <main>
+    <section class="packing" aria-labelledby="packing-title">
+      <div class="packing-header"><h2 id="packing-title">出發前行李清單</h2><span class="progress" id="progress">0 / 12</span></div>
+      <div class="checklist" id="checklist">
+        <label class="check-row"><input type="checkbox" data-key="護照"><span class="box"></span><span class="label">護照／簽證／機票</span></label>
+        <label class="check-row"><input type="checkbox" data-key="保險"><span class="box"></span><span class="label">旅遊保險／緊急聯絡</span></label>
+        <label class="check-row"><input type="checkbox" data-key="衣物"><span class="box"></span><span class="label">換洗衣物／保暖外套</span></label>
+        <label class="check-row"><input type="checkbox" data-key="鞋"><span class="box"></span><span class="label">舒適步行鞋／備用襪</span></label>
+        <label class="check-row"><input type="checkbox" data-key="雨具"><span class="box"></span><span class="label">雨衣／摺疊傘</span></label>
+        <label class="check-row"><input type="checkbox" data-key="充電"><span class="box"></span><span class="label">充電器／行動電源／轉接頭</span></label>
+        <label class="check-row"><input type="checkbox" data-key="水"><span class="box"></span><span class="label">隨身水壺</span></label>
+        <label class="check-row"><input type="checkbox" data-key="汗蒸"><span class="box"></span><span class="label">汗蒸／泳用備品</span></label>
+        <label class="check-row"><input type="checkbox" data-key="防曬"><span class="box"></span><span class="label">防曬／墨鏡／帽子</span></label>
+        <label class="check-row"><input type="checkbox" data-key="藥品"><span class="box"></span><span class="label">個人藥物／簡易急救包</span></label>
+        <label class="check-row"><input type="checkbox" data-key="錢"><span class="box"></span><span class="label">信用卡／現金／交通卡</span></label>
+        <label class="check-row"><input type="checkbox" data-key="夜景"><span class="box"></span><span class="label">相機／小型三腳架／耳機</span></label>
+      </div>
+      <button class="reset" id="reset" type="button">清除全部打勾</button>
+    </section>
+
+    <div class="notices" aria-label="旅行注意事項">
+      <section class="notice"><h2>✈️ 搭機注意事項</h2><ul><li><strong>提前抵達機場：</strong>建議預留托運、安檢與登機時間。</li><li>確認護照效期、登機證、行李尺寸與液體限制。</li><li>飛機上攜帶常用藥、充電線與保暖外套。</li><li>起飛前下載離線地圖，並存好住宿與緊急聯絡資訊。</li></ul></section>
+      <section class="notice"><h2>🌊 釜山注意事項</h2><ul><li><strong>交通卡：</strong>可考慮準備 Cashbee 或 T-money，地鐵、巴士與便利商店較方便。</li><li><strong>天氣：</strong>海邊風較大，傍晚加一件外套；雨天可帶摺疊傘。</li><li>看煙火時提早到場，避開人潮並保留回程通路。</li><li>海岸與步道注意濕滑，勿靠近護欄外側與禁入區域。</li></ul></section>
+    </div>
+
+    <nav class="day-nav" aria-label="選擇旅遊日期">
+      <button class="day-tab active" type="button" data-day="day-one" aria-controls="day-one">DAY 1</button>
+      <button class="day-tab" type="button" data-day="day-two" aria-controls="day-two">DAY 2</button>
+      <button class="day-tab" type="button" data-day="day-three" aria-controls="day-three">DAY 3</button>
+      <button class="day-tab" type="button" data-day="day-four" aria-controls="day-four">DAY 4</button>
+      <button class="day-tab" type="button" data-day="day-five" aria-controls="day-five">DAY 5</button>
+    </nav>
+
+    <section class="day active" id="day-one" aria-labelledby="day-one-title">
+      <div class="day-title">
+        <div class="day-badge"><div><strong>DAY 1</strong><span>抵達</span></div></div>
+        <div><h2 id="day-one-title">✂️ 剪髮 × 市場 × 🎆 花火節</h2><p>先釋放旅途疲憊，再迎接海岸煙火</p></div>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="time">上午</div><h3>剪頭髮</h3><p>到釜山換個新髮型，為接下來的旅程留下新造型。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山剪髮店" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">午餐時段</div><h3>元祖奶奶豬肉湯飯</h3><p>暖胃吃上一碗米飯與濃郁豬肉湯，補充行程能量。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=元祖奶奶豬肉湯飯" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">午後</div><h3>市場逛街</h3><p>走進在地市場尋找特色小吃與紀念品，感受釜山日常。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山市場" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">傍晚前</div><h3>汗蒸幕</h3><p>泡進韓式汗蒸文化，讓身心在熱氣與休息間放鬆。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山汗蒸幕" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">花火節時間</div><h3>廣安里花火節</h3><p>在廣安大橋前選好視野，欣賞海上與夜空交織的煙火。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=廣安里海水浴場" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">下午空檔 14:00</div><h3>🦅 龍頭山公園</h3><p>登上釜山塔周邊公園，用海港與城市景觀暖場花火節夜晚。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=龍頭山公園釜山" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+      </div>
+    </section>
+
+    <section class="day" id="day-two" aria-labelledby="day-two-title">
+      <div class="day-title">
+        <div class="day-badge"><div><strong>DAY 2</strong><span>海岸</span></div></div>
+        <div><h2 id="day-two-title">🎢 遊樂園 × 🚋 海岸列車</h2><p>從刺激滑車一路玩到黃昏夜景</p></div>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="time">上午前段</div><h3>滑車</h3><p>沿著海岸坡道俯衝，沿途欣賞藍海與山景。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山Skyline+Luge" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">上午後段</div><h3>樂天遊樂園</h3><p>在遊樂園挑戰刺激設施，留下充滿歡笑的一天。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lotte+World+Adventure+Busan" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">午餐時段</div><h3>龍宮海鮮炸醬麵</h3><p>嚐一碗海鮮配料豐富的炸醬麵，為下午行程補電。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=龍宮海鮮炸醬麵" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">下午</div><h3>小火車松亭站轉乘青沙浦站</h3><p>搭乘海岸列車欣賞鐵軌與海景交錯的浪漫路線。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=松亭海岸列車站" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">17:30–18:00</div><h3>膠囊火車青沙浦站至尾浦站</h3><p>準時搭乘海岸膠囊列車，從海崖一路滑向夕陽尾浦。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=青沙浦海岸列車膠囊站" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">傍晚後段</div><h3>Sky100</h3><p>登上高空俯瞰釜山燈火，將城市夜景收進視野。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山Sky100" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">空檔 18:30</div><h3>🌉 松島海上纜車散步</h3><p>搭配傍晚海景散步松島公園，換一個角度看釜山海岸燈火。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=松島海上纜車" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">晚餐時段</div><h3>豬肉湯飯</h3><p>用一碗熱騰騰的豬肉湯飯，為第二天畫下溫暖句點。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山豬肉湯飯" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+      </div>
+    </section>
+
+    <section class="day" id="day-three" aria-labelledby="day-three-title">
+      <div class="day-title"><div class="day-badge"><div><strong>DAY 3</strong><span>轉住宿</span></div></div><div><h2 id="day-three-title">🛍️ 購物 × 逛街</h2><p>整理行李後再往熱鬧商圈探索</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="time">上午</div><h3>退房</h3><p>清點行李與個人物品，準時辦理退房並寄放購物戰利品。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山住宿" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">白天</div><h3>樂天百貨公司</h3><p>逛品牌櫃位與伴手禮區，順便享受室內購物時光。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lotte+Department+Store+Busan" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">下午</div><h3>Check in 住宿</h3><p>安置行李並稍作休息，為傍晚逛街保存體力。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山住宿" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">下午空檔 14:30</div><h3>🎨 甘川文化村</h3><p>沿彩色巷道與藝術裝置散步，替購物行程增加釜山小旅行風格。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=甘川文化村" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article>
+        <article class="card"><div class="time">傍晚～夜間</div><h3>西面或南浦洞逛街</h3><p>在兩大逛街商圈選一處慢逛，品嚐街頭美食與小店。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山西面街" target="_blank" rel="noopener noreferrer">西面地圖</a><br><br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山南浦洞" target="_blank" rel="noopener noreferrer">南浦洞地圖</a></article>
+      </div>
+    </section>
+
+    <section class="day" id="day-four" aria-labelledby="day-four-title">
+      <div class="day-title"><div class="day-badge"><div><strong>DAY 4</strong><span>海女</span></div></div><div><h2 id="day-four-title">🐚 海女文化</h2><p>走進濟州或釜山附近的海女生活體驗</p></div></div>
+      <div class="cards"><article class="card"><div class="time">早上 09:00</div><h3>🌊 海東龍宮寺</h3><p>沿海邊神秘寺廟散步，感受海岸與韓國傳統文化的寧靜氛圍。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=海東龍宮寺釜山" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article><article class="card"><div class="time">全天時段</div><h3>🐚 海女村</h3><p>觀察海女文化與海岸漁村風景，也可品嚐當地海鮮料理。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山海女村" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article><article class="card"><div class="time">傍晚空檔</div><h3>🌅 青沙浦日落</h3><p>海女行程後再往青沙浦漫步，選一處海岸燈塔角落等日落。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=青沙浦" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article></div>
+    </section>
+
+    <section class="day" id="day-five" aria-labelledby="day-five-title">
+      <div class="day-title"><div class="day-badge"><div><strong>DAY 5</strong><span>返程</span></div></div><div><h2 id="day-five-title">🧳 機場回程</h2><p>準時抵達機場，完成完美旅程收尾</p></div></div>
+      <div class="cards"><article class="card"><div class="time">上午 09:30</div><h3>🛍️ 南浦洞最後補貨</h3><p>在百貨、地下街與伴手禮店完成最後採購，再整理行李回程。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山南浦洞" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article><article class="card"><div class="time">午餐後 14:00</div><h3>☕ 海雲台藍線公園散步</h3><p>若時間充裕可到海雲台海岸短停散步，替旅程留下最後海景。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=海雲台藍線公園" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article><article class="card"><div class="time">17:00–18:30</div><h3>🚕 前往釜山機場</h3><p>預留交通與排隊時間，並確認托運行李與登機證資料。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=金海國際機場" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article><article class="card"><div class="time">19:00</div><h3>抵達釜山機場</h3><p>辦理登機與安檢，準備搭乘晚間班機。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=金海國際機場航廈" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article><article class="card"><div class="time">22:00</div><h3>🛫 搭機返程</h3><p>帶著釜山海景、美食與煙火記憶安心登機。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=釜山金海國際機場航廈" target="_blank" rel="noopener noreferrer">📍 Google 地圖</a></article></div>
+    </section>
+
+    <footer>祝釜山之旅順利又精彩 ✨</footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "busan-fireworks-packing-list";
+    const checklist = document.getElementById("checklist");
+    const progress = document.getElementById("progress");
+    const resetButton = document.getElementById("reset");
+    const boxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
+
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+      saved = {};
+    }
+
+    boxes.forEach((box) => {
+      box.checked = Boolean(saved[box.dataset.key]);
+    });
+
+    function updateProgress() {
+      const checkedCount = boxes.filter((box) => box.checked).length;
+      progress.textContent = `${checkedCount} / ${boxes.length}`;
+    }
+
+    function saveChecklist() {
+      const state = {};
+      boxes.forEach((box) => {
+        state[box.dataset.key] = box.checked;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    checklist.addEventListener("change", saveChecklist);
+
+    resetButton.addEventListener("click", () => {
+      boxes.forEach((box) => { box.checked = false; });
+      saveChecklist();
+    });
+
+    localStorage.removeItem("wulai2027-packing-list");
+
+    const dayTabs = [...document.querySelectorAll(".day-tab")];
+    const daySections = [...document.querySelectorAll("section.day")];
+
+    dayTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        dayTabs.forEach((item) => item.classList.remove("active"));
+        daySections.forEach((section) => section.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.day).classList.add("active");
+        window.scrollTo({ top: document.querySelector(".day-nav").offsetTop - 12, behavior: "smooth" });
+      });
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
